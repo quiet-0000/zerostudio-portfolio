@@ -1703,11 +1703,11 @@ const de = {
   'prev':'Zurück','next':'Weiter','close':'Schließen',
   /* strings used by scripts */
   '_sound':'Ton an','_mute':'Ton aus','_open':'Ansehen','_drag':'Ziehen','_skip':'Überspringen','_modeling':'Modelliert','_lighting':'Leuchtet aus','_rendering':'Rendert','_again':'Fahr drüber und es rendert neu','_copied':'Adresse kopiert','_play':'Video abspielen','_pause':'Video anhalten','_more':'Mehr Arbeiten zeigen','_less':'Weniger zeigen','_reel':'Erklärvideo',
-  '_subject':'Projektanfrage','_body':'Hi ZeroStudio,\n\nMein Produkt (CAD-Datei oder Fotos im Anhang):\nWas ich brauche:\nReferenzen:\n','_wa':'Hi ZeroStudio, ich hab ein Produkt und möchte ein Projekt starten.','_poke':'Ziehen oder klicken','_raceHow':'Triff die orangen Kästchen bevor sie wegspringen.','_raceDone':'Fertig gerendert in % Sekunden.','_raceNew':'Neue Bestzeit.','_raceBest':'Deine Bestzeit: % Sekunden.'
+  '_subject':'Projektanfrage','_body':'Hi,\n\nerzähl uns kurz von deinem Produkt und was du dafür machen lassen möchtest. Am besten hängst du ein paar Bilder oder Videos davon an. Wenn du Referenzen für den Look hast, den du dir vorstellst, schick sie gern mit.\n\nLösch diesen Text einfach und schreib uns hier deine Nachricht. Wir freuen uns drauf.','_wa':'Hi, ich würde gern Visuals für mein Produkt machen lassen.','_poke':'Ziehen oder klicken','_raceHow':'Triff die orangen Kästchen bevor sie wegspringen.','_raceDone':'Fertig gerendert in % Sekunden.','_raceNew':'Neue Bestzeit.','_raceBest':'Deine Bestzeit: % Sekunden.'
 };
 const en = {
   '_sound':'Turn sound on','_mute':'Turn sound off','trail.touch':'Keep scrolling to see more renders','_open':'View','_drag':'Drag','_skip':'Skip','_modeling':'Modeling','_lighting':'Lighting','_rendering':'Rendering','_again':'Move over it to render again','_copied':'Address copied','_play':'Play video','_pause':'Pause video','_more':'See more work','_less':'Show less','_reel':'Explainer',
-  '_subject':'Project inquiry','_body':'Hi ZeroStudio,\n\nMy product (CAD file or photos attached):\nWhat I need:\nReferences:\n','_wa':'Hi ZeroStudio, I have a product and would like to start a project.','_poke':'Drag or click','_raceHow':'Hit the orange boxes before they jump away.','_raceDone':'Rendered in % seconds.','_raceNew':'New best time.','_raceBest':'Your best time: % seconds.'
+  '_subject':'Project inquiry','_body':'Hi there,\n\ntell us a bit about your product and what you\'d like to have made for it. Ideally attach a few images or videos of it. If you have references for the look you\'re after, feel free to send them along.\n\nJust delete this text and write your message here. We\'re looking forward to it.','_wa':'Hi, I would like to have some visuals made for my product.','_poke':'Drag or click','_raceHow':'Hit the orange boxes before they jump away.','_raceDone':'Rendered in % seconds.','_raceNew':'New best time.','_raceBest':'Your best time: % seconds.'
 };
 $$('[data-i18n]').forEach(el => { en[el.dataset.i18n] ??= el.innerHTML; });
 $$('[data-i18n-label]').forEach(el => { en[el.dataset.i18nLabel] ??= el.getAttribute('aria-label'); });
@@ -2664,7 +2664,7 @@ function howFilm(box, ended) {
   q('.hw-floor path').setAttribute('d', Array.from({ length: 19 }, (_, i) => `M${iso(i - 9, -9, 0)}L${iso(i - 9, 9, 0)}M${iso(-9, i - 9, 0)}L${iso(9, i - 9, 0)}`).join(''));
   const corners = [[-1, -1, 0], [1, -1, 0], [1, 1, 0], [1, 1, 2], [-1, 1, 2], [-1, -1, 2], [1, -1, 2]].map(p => { const c = svgEl('circle', { r: 1 }); q('.hw-dot').append(c); return [c, iso(...p)]; });
 
-  let T = 0, W = 0, H = 0, G = null, cur = -1, stop = 0, rush = 0, next = -1, fade = null, raf = 0, last = 0, on = false, full = false, plays = false, soon = 0, dim = 1, below = 0;
+  let T = 0, W = 0, H = 0, G = null, cur = -1, stop = 0, rush = 0, next = -1, fade = null, raf = 0, last = 0, on = false, full = false, plays = false, soon = 0, dim = 1, below = 0, watched = false;
   const line = x => x, out = x => 1 - (1 - x) ** 3, soft = x => 1 - (1 - x) ** 5, both = x => x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2, pop = x => 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2, over = x => 1 + 1.9 * (x - 1) ** 3 + .9 * (x - 1) ** 2, smooth = x => x * x * (3 - 2 * x);
   const k = (from, dur, ease = out) => ease(clamp((T - from) / dur)), mix = (a, b, v) => a + (b - a) * v;
   /* a short knock that swings back */
@@ -2847,12 +2847,13 @@ function howFilm(box, ended) {
     /* the chat may open early, the rest waits until it can really be seen */
     const end = full ? stop : Math.min(stop, Math.max(T, OPEN)), was = T;
     if (T >= CALM && T < WORK - 200 && T >= rush && soon < SOON.length - 1) soon++;
-    else T = T < rush ? Math.min(rush, T + dt * Math.max(2.5, (rush - T) / 160)) : Math.min(end, T + dt);
+    else T = T < rush ? Math.min(rush, T + dt * clamp((rush - T) / 600, 2.5, 6)) : Math.min(end, T + dt);
+    if (T > was) watched = true;
     draw(); if (T < rush || T < end) raf = requestAnimationFrame(tick); else { last = 0; if (T === stop && was < stop) ended(cur); }
   }
   const wake = () => { if (!raf && on) raf = requestAnimationFrame(tick); };
   /* out of sight before the step is over: next time it starts again from the beginning */
-  const rewind = () => { if (cur < 0 || next < 0 && T >= stop) return; next = -1; rush = 0; T = START[cur]; draw(); };
+  const rewind = () => { if (cur < 0 || next < 0 && T >= stop) return; next = -1; rush = 0; T = START[cur]; watched = false; draw(); };
   /* a soft cut to another place */
   function cut(to) {
     rush = 0; if (!on) { T = to; next = -1; draw(); return; }
@@ -2869,32 +2870,37 @@ function howFilm(box, ended) {
     size, now: () => cur,
     /* it stands at the end of its step */
     over: () => next < 0 && T >= stop,
-    /* plays a step from its start. Who scrolls on before one is over only sees the rest of it quickly. */
+    /* plays a step from its start. Who scrolls on before one is over sees the rest of it faster, up to six times, but all of it.
+       Only going back, or a step far ahead that nobody was watching the way to, starts with a soft cut. */
     step(n, again) {
+      /* already playing this step, because it went on by itself */
+      if (n === cur && !again && next < 0 && T >= START[n] && T <= STOP[n]) { wake(); return; }
       const a = START[n], x = next < 0 ? T : next; cur = n; stop = STOP[n];
       if (reduced.matches) { next = -1; rush = 0; T = stop; draw(); return; }
-      if (again ? x < a || x > a + 500 : x > a || a - x > 4200) cut(a); else if (next < 0) rush = a;
+      if (again ? x < a || x > a + 500 : x > a || a - x > 4200 && (!on || !watched)) cut(a); else if (next < 0) rush = a;
       wake();
     },
     /* on to the next chapter of a step */
-    half(n) { const x = Math.max(T, rush), a = HALF[n].find(v => v > x + 40); if (!a || reduced.matches || next >= 0) return; if (a - T > 3000) cut(a); else rush = a; wake(); }
+    half(n) { const x = Math.max(T, rush), a = HALF[n].find(v => v > x + 40); if (!a || reduced.matches || next >= 0) return; rush = a; wake(); }
   };
 }
 
 /* ───────── How it works ─────────
    While it holds still, the scroll position decides which step is shown, and the film plays that step. Clicking a number scrolls there and plays it again.
-   The first time through, the next step also comes by itself after a short pause, so nobody waits in front of a finished step. */
+   The first time through, the next step follows right away by itself, so it runs like one film, and the page scrolls along. */
 (function how() {
-  const sec = $('#process'), pin = $('.how-pin', sec), list = $('.steps', sec), stage = $('#how-stage'), steps = $$('.step', list), marks = $$('.kf', list), END = steps.length - 1, PAUSE = 2000;
+  const sec = $('#process'), pin = $('.how-pin', sec), list = $('.steps', sec), stage = $('#how-stage'), steps = $$('.step', list), marks = $$('.kf', list), END = steps.length - 1;
   let way = 0, top = 0, pos = 0, goal = 0, at = -1, raf = 0, last = 0, W = 0, H = 0, free = false, pts = [0, 1, 2];
   let y = 0, want = -1, wait = 0, auto = true, soon = 0, stir = 0, moved = 0, turn = 0, since = 0, sped = -1;
   /* the end of the last step ends it. Where it cannot hold still, for example on a phone held sideways, it works the same way. */
-  const film = howFilm(stage, n => { if (n >= END) auto = false; else if (auto && !free) { clearTimeout(soon); soon = setTimeout(() => onward(n), PAUSE); } });
+  const film = howFilm(stage, n => { if (n >= END) auto = false; else if (auto && !free) { clearTimeout(soon); soon = setTimeout(() => onward(n)); } });
   /* but not while someone scrolls, touches the screen, has something open on top of the page or cannot see the film */
   function onward(n) {
     if (!auto || free || at !== n || film.now() !== n || !film.over()) return;
     const r = stage.getBoundingClientRect();
-    if (document.hidden || touching || $('dialog[open]') || performance.now() - stir < 700 || r.bottom < r.height / 2 || r.top > innerHeight - r.height / 2) { soon = setTimeout(() => onward(n), 500); return; }
+    if (document.hidden || touching || $('dialog[open]') || performance.now() - stir < 350 || r.bottom < r.height / 2 || r.top > innerHeight - r.height / 2) { soon = setTimeout(() => onward(n), 120); return; }
+    /* the film goes straight on, the page follows */
+    film.step(n + 1);
     if (way) scrollTo({ top: sec.getBoundingClientRect().top + scrollY - top + (n + 1.06) * way, behavior: 'smooth' }); else go(n + 1);
   }
   function show() {
