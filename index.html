@@ -42,8 +42,8 @@
   if(['light','dark','glass'].indexOf(t)<0)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   if(l!=='de'&&l!=='en')l=/^de/i.test(navigator.language||'')?'de':'en';
   d.dataset.theme=t;d.lang=l;d.classList.add('js');
-  /* Prices: zerostudiohq.com/home switches them off in this browser, also for later visits. ?prices=on brings them back. */
-  try{if(/[?&]prices=on\b/.test(location.search))localStorage.removeItem('zs-prices');if(localStorage.getItem('zs-prices')==='off')d.classList.add('no-prices')}catch(e){}
+  /* Prices are only shown via zerostudiohq.com/home, which comes here as ?home. Nothing is stored, the normal page never shows them. */
+  if(!/[?&]home\b/.test(location.search))d.classList.add('no-prices');
   var ic=document.querySelector('link[rel=icon]');if(ic)ic.href='media/web/favicon-'+t+'.png';
   /* Intro: only when the page is opened at the top */
   var n=(performance.getEntriesByType('navigation')[0]||{}).type,y=0;
@@ -1175,7 +1175,7 @@ html[data-theme] header.nav button.menu-btn[aria-expanded="true"]{background:var
   *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-delay:0s!important}
   .js .grow{font-stretch:120%}
 }
-/* without prices (see /home): the pricing section and its link in the menu are gone */
+/* without prices (the normal page, see /home): the pricing section and its link in the menu are gone */
 .no-prices :is(#pricing,.nav-links a[href="#pricing"]){display:none!important}
 </style>
 </head>
