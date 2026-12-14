@@ -1,0 +1,5 @@
+# ZEROSTUDIO: every crawler may read the whole site, search engines and AI search alike.
+User-agent: *
+Allow: /
+
+Sitemap: https://zerostudiohq.com/sitemap.xml
