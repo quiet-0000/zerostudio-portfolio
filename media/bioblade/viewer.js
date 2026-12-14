@@ -4,7 +4,7 @@
   function T(en, de){ return document.documentElement.lang === "de" ? de : en; }
   /* =================== CONFIG =================== */
   var CONFIG = {
-    folder: "media/bioblade/",
+    folder: document.currentScript ? new URL(".", document.currentScript.src).href : "media/bioblade/", // next to this file, so /de/ finds it too
     files: {
       black:  { src: "black.mp4",       frames: 60 },
       white:  { src: "white.mp4",       frames: 60 },
