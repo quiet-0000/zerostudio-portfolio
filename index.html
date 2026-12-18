@@ -270,7 +270,7 @@ html[data-theme="light"] .fade::after{display:block;--l:rgba(21,22,23,.16);--m:l
   -webkit-mask-image:linear-gradient(to right,transparent,#000 22%,#000 78%,transparent);
   mask-image:linear-gradient(to right,transparent,#000 22%,#000 78%,transparent);
 }
-.belt ul{display:flex;flex:none;align-items:center;animation:belt 36s linear infinite}
+.belt ul{display:flex;flex:none;align-items:center;animation:belt 100s linear infinite}
 .belt li{display:flex;align-items:center;white-space:nowrap;font-size:clamp(1.375rem,2.3vw,2rem);font-weight:660;font-stretch:114%;letter-spacing:-.025em}
 .belt li::after{content:'';width:8px;height:8px;margin:0 clamp(28px,3.6vw,52px);background:var(--accent)}
 /* --s evens out how big the logos look next to each other */
@@ -653,6 +653,17 @@ dialog :focus-visible{outline-color:#fff}
 @media (min-width:821px){.viewer-stage :is(video,.glow){width:min(90cqw,calc(90cqh * var(--r)))}}
 .glow{z-index:-1;aspect-ratio:var(--r);pointer-events:none;opacity:.62;filter:blur(clamp(36px,5.5vw,84px)) saturate(1.7);transform:scale(1.1);animation:glow-in 1.4s ease both}
 @keyframes glow-in{from{opacity:0}}
+/* Pixel scan: over a big picture or film the pointer reads out its pixel, the colour there and the size. Desktop only.
+   Outside .viewer-stage on purpose: its size containment would pin position:fixed to the stage. */
+.scan{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s}
+.scan.on{opacity:1}
+/* Crosshair: white in difference mode is the negative of what lies below. Full strength only near the pointer,
+   a faint trace further out, and a small gap where the cursor sits. --c is the pointer's place on the line. */
+.scan i{--f:rgba(0,0,0,.14);--g:linear-gradient(var(--d),var(--f),var(--f) calc(var(--c) - 130px),#000 calc(var(--c) - 10px),transparent calc(var(--c) - 10px),transparent calc(var(--c) + 10px),#000 calc(var(--c) + 10px),var(--f) calc(var(--c) + 130px),var(--f));position:absolute;left:0;top:0;background:#fff;mix-blend-mode:difference;-webkit-mask:var(--g);mask:var(--g)}
+.scan i:first-child{--d:90deg;height:1px}
+.scan i:nth-child(2){--d:180deg;width:1px}
+.scan p{position:absolute;left:0;top:0;padding:3px 6px;border-radius:5px;background:rgba(10,10,12,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:rgba(255,255,255,.55);font-size:.5625rem;font-weight:520;line-height:1.5;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:pre}
+.scan b{display:inline-block;width:.9em;height:.9em;margin-right:.5em;vertical-align:-.12em;border:1px solid rgba(255,255,255,.35);border-radius:2px}
 .viewer-bar{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .viewer-bar div{margin-right:auto;max-width:46em}
 .viewer-bar h2{font-size:1.25rem;font-weight:660;line-height:1.25}
@@ -1265,7 +1276,7 @@ html[data-theme] header.nav button.menu-btn[aria-expanded="true"]{background:var
 <section class="brands" aria-labelledby="clients-t">
   <p id="clients-t" data-i18n="clients">Brands we've worked with</p>
   <!-- Add or remove brands here, the carousel repeats them by itself -->
-  <div class="belt" id="belt"><ul translate="no"><li><img src="media/brands/core.svg" width="1820" height="340" alt="CORE" style="--s:0.62" draggable="false" fetchpriority="high"></li><li><img src="media/brands/magbak.png" width="600" height="137" alt="MagBak" style="--s:1.02" draggable="false" fetchpriority="high"></li><li><img src="media/brands/klawos-wordmark.png" width="800" height="157" alt="Klawos" style="--s:0.74" draggable="false" fetchpriority="high"></li><li><img src="media/brands/komutr.svg" width="1243" height="402" alt="Komutr by Artronic" style="--s:1.6" draggable="false" fetchpriority="high"></li><li><img src="media/brands/spotminders.svg" width="884" height="156" alt="Spotminders" style="--s:0.88" draggable="false" fetchpriority="high"></li></ul></div>
+  <div class="belt" id="belt"><ul translate="no"><li><img src="media/brands/core.svg" width="1820" height="340" alt="CORE" style="--s:0.62" draggable="false" fetchpriority="high"></li><li><img src="media/brands/magbak.png" width="600" height="137" alt="MagBak" style="--s:1.02" draggable="false" fetchpriority="high"></li><li><img src="media/brands/bold.png" width="976" height="300" alt="bold." style="--s:0.78" draggable="false" loading="lazy"></li><li><img src="media/brands/klawos-wordmark.png" width="800" height="157" alt="Klawos" style="--s:0.74" draggable="false" fetchpriority="high"></li><li><img src="media/brands/unlawk.png" width="1259" height="129" alt="UNLAWK" style="--s:0.5" draggable="false" loading="lazy"></li><li><img src="media/brands/komutr.svg" width="1243" height="402" alt="Komutr by Artronic" style="--s:1.6" draggable="false" fetchpriority="high"></li><li><img src="media/brands/cio.png" width="259" height="122" alt="CIO" style="--s:0.72" draggable="false" loading="lazy"></li><li><img src="media/brands/pipp.png" width="284" height="120" alt="pipp" style="--s:1" draggable="false" loading="lazy"></li><li><img src="media/brands/spotminders.svg" width="884" height="156" alt="Spotminders" style="--s:0.88" draggable="false" fetchpriority="high"></li><li><img src="media/brands/bac3d.svg" width="7143" height="2051" alt="BAC 3D" style="--s:0.75" draggable="false" loading="lazy"></li><li><img src="media/brands/deltasheath.png" width="1470" height="271" alt="Delta Sheath" style="--s:1.1" draggable="false" loading="lazy"></li><li><img src="media/brands/petru.png" width="212" height="45" alt="PETRU" style="--s:0.62" draggable="false" loading="lazy"></li><li><img src="media/brands/voog.png" width="743" height="300" alt="Voog" style="--s:0.9" draggable="false" loading="lazy"></li><li><img src="media/brands/pilr.png" width="317" height="217" alt="pilr" style="--s:1.05" draggable="false" loading="lazy"></li></ul></div>
 </section>
 
 <section class="section" id="work">
@@ -1679,6 +1690,7 @@ html[data-theme] header.nav button.menu-btn[aria-expanded="true"]{background:var
       <button id="viewer-close" data-i18n="close">Close</button>
     </div>
   </div>
+  <div class="scan" id="scan" aria-hidden="true"><i></i><i></i><p></p></div>
 </dialog>
 
 <div class="cursor off" id="cursor" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
@@ -2355,6 +2367,78 @@ function leave() {
   });
 }
 shots.forEach((p, i) => { const b = $('.shot-open', p); b.addEventListener('click', () => enter(b, () => show(i))); });
+
+/* ───────── Pixel scan: on a big picture or film (viewer and projects) the pointer shows its pixel, the colour there and the size. Desktop only. ───────── */
+(function scan() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const desk = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)');
+  const box = $('#scan'), [h, v] = $$('i', box), out = $('p', box), sheets = new WeakMap();
+  const dot = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  dot.canvas.width = dot.canvas.height = 1;
+  let raf = 0, mx = -1, my = -1;
+  const hex = n => n.toString(16).padStart(2, '0'), two = k => String(k).padStart(2, '0');
+  function sheet(img) {
+    if (!sheets.has(img)) {
+      const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+      sheets.set(img, g);
+    }
+    return sheets.get(img);
+  }
+  /* colour of one source pixel; null where the browser keeps pixels to itself (a page opened straight from disk) */
+  function colour(m, x, y) {
+    try {
+      if (m.tagName === 'IMG') return sheet(m).getImageData(x, y, 1, 1).data;
+      dot.drawImage(m, x, y, 1, 1, 0, 0, 1, 1); return dot.getImageData(0, 0, 1, 1).data;
+    } catch { return null; }
+  }
+  /* where the picture really sits in its box (object-fit, object-position), and the part of it that shows */
+  function place(m) {
+    const r = m.getBoundingClientRect(), W = m.naturalWidth || m.videoWidth, H = m.naturalHeight || m.videoHeight;
+    if (!W || !H || !r.width || !r.height) return null;
+    const cs = getComputedStyle(m), f = cs.objectFit;
+    let sx = r.width / W, sy = r.height / H;
+    if (f === 'cover') sx = sy = Math.max(sx, sy); else if (f === 'contain' || f === 'scale-down') sx = sy = Math.min(sx, sy);
+    const [px = '50%', py = '50%'] = cs.objectPosition.split(' '), at = (p, free) => p.endsWith('%') ? free * parseFloat(p) / 100 : parseFloat(p);
+    const left = r.left + at(px, r.width - W * sx), top = r.top + at(py, r.height - H * sy);
+    return { W, H, sx, sy, left, top, l: Math.max(r.left, left), t: Math.max(r.top, top), r: Math.min(r.right, left + W * sx), b: Math.min(r.bottom, top + H * sy) };
+  }
+  const hide = () => box.classList.remove('on');
+  function draw() {
+    raf = 0;
+    const d = $('dialog[open]');
+    if (!desk.matches || !d) return hide();
+    let m = null, p = null;
+    for (const el of $$('.viewer-stage :is(img,video), .project-media :is(img,video)', d)) {
+      if (el.tagName === 'IMG' ? !el.complete : el.readyState < 2) continue;
+      const q = place(el);
+      if (q && mx >= q.l && mx < q.r && my >= q.t && my < q.b) { m = el; p = q; break; }
+    }
+    if (!m) return hide();
+    if (box.parentNode !== d) d.append(box);
+    box.classList.add('on');
+    const n = String(Math.max(p.W, p.H)).length, pad = k => String(k).padStart(n, '0');
+    const x = Math.min(p.W - 1, Math.floor((mx - p.left) / p.sx)), y = Math.min(p.H - 1, Math.floor((my - p.top) / p.sy));
+    const c = colour(m, x, y), col = c ? ('#' + hex(c[0]) + hex(c[1]) + hex(c[2])).toUpperCase() : '';
+    const film = m.tagName === 'VIDEO', s = film ? m.currentTime : 0;
+    h.style.cssText = `width:${p.r - p.l}px;--c:${mx - p.l}px;transform:translate(${p.l}px,${my}px)`;
+    v.style.cssText = `height:${p.b - p.t}px;--c:${my - p.t}px;transform:translate(${mx}px,${p.t}px)`;
+    out.innerHTML = (c ? `<b style="background:${col}"></b>${col}\n` : '') + `X ${pad(x)}   Y ${pad(y)}`
+      + `\n${p.W} × ${p.H} px` + (film ? `   ${two(Math.floor(s / 60))}:${two(Math.floor(s % 60))}.${two(Math.floor(s % 1 * 100))}` : '');
+    /* sits below right of the pointer, flips where the window ends */
+    const w = out.offsetWidth, ht = out.offsetHeight;
+    const lx = mx + 24 + w > innerWidth - 8 ? mx - 24 - w : mx + 24, ly = my + 24 + ht > innerHeight - 8 ? my - 24 - ht : my + 24;
+    out.style.transform = `translate(${lx}px,${ly}px)`;
+    if (film && !m.paused) go(); /* a running film changes under a resting pointer */
+  }
+  const go = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mx = e.clientX; my = e.clientY; go(); }, { passive: true });
+  addEventListener('scroll', go, { capture: true, passive: true });
+  /* opening, Previous and Next swap the picture under a resting pointer */
+  addEventListener('click', () => setTimeout(go, 60));
+  root.addEventListener('pointerleave', hide);
+  $$('dialog').forEach(d => d.addEventListener('close', hide));
+})();
 /* a tiny copy of the film, stretched and blurred behind it. Every picture is mixed into the last ones, so the light changes softly. */
 function glowOf(v, from) {
   const c = fit(document.createElement('canvas'), from), g = c.getContext('2d'), still = new Image(); let last = 0, live = false;
