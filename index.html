@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="media/web/apple-touch-icon.png">
 <link rel="preload" as="image" href="media/web/hero.jpg" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="media/fonts/archivo-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="media/fonts/unbounded-logo.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="media/fonts/unbounded-logo-v2.woff2" crossorigin>
 
 <!--
   SWAPPING MEDIA (no code needed, keep the file names)
@@ -36,7 +36,7 @@
   media/brands/                   brand logos, white on transparent (the light theme turns them dark)
   media/projects/                 one folder per project in "Our work"
   media/work/                     clips that play right on the page (name-poster.jpg is the still)
-  media/web/showreel-v2.mp4       explainer film, 16:9 (showreel-v2-poster.jpg is its still)
+  media/web/showreel-v3.2.mp4       explainer film with voice-over, 16:9 (showreel-v3.2-poster.jpg is its still)
   media/web/commercial-v2.mp4     smart tag commercial, 16:9 (commercial-v2-poster.jpg is its still)
   media/bioblade/                 interactive 3D view
   media/web/about.jpg             about, only shown where 3D is not available
@@ -70,7 +70,7 @@
    Archivo with its width and weight axes, Unbounded only with the letters of the logo. SIL Open Font License, the licences lie beside them. */
 @font-face{font-family:'Archivo';font-style:normal;font-weight:400 800;font-stretch:62% 125%;font-display:swap;src:url(media/fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Archivo';font-style:normal;font-weight:400 800;font-stretch:62% 125%;font-display:swap;src:url(media/fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Unbounded';font-style:normal;font-weight:600;font-display:swap;src:url(media/fonts/unbounded-logo.woff2) format('woff2');unicode-range:U+44-45, U+49, U+4f, U+52-55, U+5a}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:600;font-display:swap;src:url(media/fonts/unbounded-logo-v2.woff2) format('woff2');unicode-range:U+44-45, U+49, U+4f, U+52-55, U+5a}
 /* ───────── Tokens ───────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -655,13 +655,15 @@ dialog :focus-visible{outline-color:#fff}
 @keyframes glow-in{from{opacity:0}}
 /* Pixel scan: over a big picture or film the pointer reads out its pixel, the colour there and the size. Desktop only.
    Outside .viewer-stage on purpose: its size containment would pin position:fixed to the stage. */
-.scan{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s}
-.scan.on{opacity:1}
-/* Crosshair: white in difference mode is the negative of what lies below. Full strength only near the pointer,
-   a faint trace further out, and a small gap where the cursor sits. --c is the pointer's place on the line. */
-.scan i{--f:rgba(0,0,0,.14);--g:linear-gradient(var(--d),var(--f),var(--f) calc(var(--c) - 130px),#000 calc(var(--c) - 10px),transparent calc(var(--c) - 10px),transparent calc(var(--c) + 10px),#000 calc(var(--c) + 10px),var(--f) calc(var(--c) + 130px),var(--f));position:absolute;left:0;top:0;background:#fff;mix-blend-mode:difference;-webkit-mask:var(--g);mask:var(--g)}
-.scan i:first-child{--d:90deg;height:1px}
-.scan i:nth-child(2){--d:180deg;width:1px}
+/* fades in and out softly, nothing pops */
+.scan,.scan-lines{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .55s cubic-bezier(.4,0,.2,1)}
+.scan.on,.scan-lines.on{opacity:1;transition:opacity .8s cubic-bezier(.33,0,.2,1)}
+/* Crosshair: the whole layer blends in difference mode, so its white is the negative of the picture below.
+   Strongest near the pointer, easing out to a faint trace, with a small gap where the cursor sits. --c is the pointer's place on the line. */
+.scan-lines{mix-blend-mode:difference}
+.scan-lines i{--f:rgba(0,0,0,.12);--g:linear-gradient(var(--d),var(--f),var(--f) calc(var(--c) - 240px),rgba(0,0,0,0.3) calc(var(--c) - 140px),rgba(0,0,0,0.58) calc(var(--c) - 75px),rgba(0,0,0,0.85) calc(var(--c) - 34px),rgba(0,0,0,1) calc(var(--c) - 16px),transparent calc(var(--c) - 8px),transparent calc(var(--c) + 8px),rgba(0,0,0,1) calc(var(--c) + 16px),rgba(0,0,0,0.85) calc(var(--c) + 34px),rgba(0,0,0,0.58) calc(var(--c) + 75px),rgba(0,0,0,0.3) calc(var(--c) + 140px),var(--f) calc(var(--c) + 240px),var(--f));position:absolute;left:0;top:0;background:#fff;-webkit-mask:var(--g);mask:var(--g)}
+.scan-lines i:first-child{--d:90deg;height:1px}
+.scan-lines i:nth-child(2){--d:180deg;width:1px}
 .scan p{position:absolute;left:0;top:0;padding:3px 6px;border-radius:5px;background:rgba(10,10,12,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:rgba(255,255,255,.55);font-size:.5625rem;font-weight:520;line-height:1.5;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:pre}
 .scan b{display:inline-block;width:.9em;height:.9em;margin-right:.5em;vertical-align:-.12em;border:1px solid rgba(255,255,255,.35);border-radius:2px}
 .viewer-bar{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
@@ -1690,7 +1692,7 @@ html[data-theme] header.nav button.menu-btn[aria-expanded="true"]{background:var
       <button id="viewer-close" data-i18n="close">Close</button>
     </div>
   </div>
-  <div class="scan" id="scan" aria-hidden="true"><i></i><i></i><p></p></div>
+  <div class="scan-lines" id="scan-lines" aria-hidden="true"><i></i><i></i></div><div class="scan" id="scan" aria-hidden="true"><p></p></div>
 </dialog>
 
 <div class="cursor off" id="cursor" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
@@ -2303,13 +2305,13 @@ const navIO = new IntersectionObserver(es => es.forEach(e => {
 const viewer = $('#viewer'), stageEl = $('#viewer-stage');
 /* the film behind "Watch the explainer" */
 const loop = document.createElement('video'); loop.preload = 'none';
-Object.entries({ src: 'media/web/showreel-v2.mp4', poster: 'media/web/showreel-v2-poster.jpg', width: 1920, height: 1080 }).forEach(a => loop.setAttribute(...a));
+Object.entries({ src: 'media/web/showreel-v3.2.mp4', poster: 'media/web/showreel-v3.2-poster.jpg', width: 1920, height: 1080 }).forEach(a => loop.setAttribute(...a));
 const shots = $$('.mosaic .piece:not([data-project])');
 let at = 0, origin = null, vtRun = 0;
 const fit = (m, from) => { m.style.setProperty('--r', +from.getAttribute('width') / +from.getAttribute('height')); return m; };
 function bigVideo(from = loop) {
   const v = document.createElement('video');
-  Object.assign(v, { src: from.getAttribute('src'), poster: from.poster || from.dataset.poster || '', controls: true, loop: true, playsInline: true });
+  Object.assign(v, { src: from.getAttribute('src'), poster: from.poster || from.dataset.poster || '', controls: true, loop: from !== loop, playsInline: true });
   return fit(v, from);
 }
 function show(i, dir = 0) {
@@ -2372,10 +2374,11 @@ shots.forEach((p, i) => { const b = $('.shot-open', p); b.addEventListener('clic
 (function scan() {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const desk = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)');
-  const box = $('#scan'), [h, v] = $$('i', box), out = $('p', box), sheets = new WeakMap();
+  const box = $('#scan'), lines = $('#scan-lines'), [h, v] = $$('i', lines), out = $('p', box), sheets = new WeakMap();
   const dot = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   dot.canvas.width = dot.canvas.height = 1;
-  let raf = 0, mx = -1, my = -1;
+  let raf = 0, mx = -1, my = -1, wait = 0, tm = 0;
+  const DELAY = 400; /* ms the pointer rests on a picture before the scan shows */
   const hex = n => n.toString(16).padStart(2, '0'), two = k => String(k).padStart(2, '0');
   function sheet(img) {
     if (!sheets.has(img)) {
@@ -2403,7 +2406,7 @@ shots.forEach((p, i) => { const b = $('.shot-open', p); b.addEventListener('clic
     const left = r.left + at(px, r.width - W * sx), top = r.top + at(py, r.height - H * sy);
     return { W, H, sx, sy, left, top, l: Math.max(r.left, left), t: Math.max(r.top, top), r: Math.min(r.right, left + W * sx), b: Math.min(r.bottom, top + H * sy) };
   }
-  const hide = () => box.classList.remove('on');
+  const hide = () => { wait = 0; box.classList.remove('on'); lines.classList.remove('on'); };
   function draw() {
     raf = 0;
     const d = $('dialog[open]');
@@ -2415,8 +2418,11 @@ shots.forEach((p, i) => { const b = $('.shot-open', p); b.addEventListener('clic
       if (q && mx >= q.l && mx < q.r && my >= q.t && my < q.b) { m = el; p = q; break; }
     }
     if (!m) return hide();
-    if (box.parentNode !== d) d.append(box);
-    box.classList.add('on');
+    const now = performance.now();
+    if (!wait) wait = now;
+    if (now - wait < DELAY) { clearTimeout(tm); tm = setTimeout(go, DELAY - (now - wait) + 10); return; }
+    if (box.parentNode !== d) d.append(lines, box);
+    box.classList.add('on'); lines.classList.add('on');
     const n = String(Math.max(p.W, p.H)).length, pad = k => String(k).padStart(n, '0');
     const x = Math.min(p.W - 1, Math.floor((mx - p.left) / p.sx)), y = Math.min(p.H - 1, Math.floor((my - p.top) / p.sy));
     const c = colour(m, x, y), col = c ? ('#' + hex(c[0]) + hex(c[1]) + hex(c[2])).toUpperCase() : '';
