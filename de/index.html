@@ -2314,6 +2314,7 @@ const fit = (m, from) => { m.style.setProperty('--r', +from.getAttribute('width'
 function bigVideo(from = loop) {
   const v = document.createElement('video');
   Object.assign(v, { src: from.getAttribute('src'), poster: from.poster || from.dataset.poster || '', controls: true, loop: from !== loop, playsInline: true });
+  if (from === loop) v.dataset.noscan = ''; /* the explainer is no work sample: no pixel scan over it */
   return fit(v, from);
 }
 function show(i, dir = 0) {
@@ -2414,7 +2415,7 @@ shots.forEach((p, i) => { const b = $('.shot-open', p); b.addEventListener('clic
     const d = $('dialog[open]');
     if (!desk.matches || !d) return hide();
     let m = null, p = null;
-    for (const el of $$('.viewer-stage :is(img,video), .project-media :is(img,video)', d)) {
+    for (const el of $$('.viewer-stage :is(img,video):not([data-noscan]), .project-media :is(img,video)', d)) {
       if (el.tagName === 'IMG' ? !el.complete : el.readyState < 2) continue;
       const q = place(el);
       if (q && mx >= q.l && mx < q.r && my >= q.t && my < q.b) { m = el; p = q; break; }
