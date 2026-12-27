@@ -36,7 +36,7 @@
   media/brands/                   brand logos, white on transparent (the light theme turns them dark)
   media/projects/                 one folder per project in "Our work"
   media/work/                     clips that play right on the page (name-poster.jpg is the still)
-  media/web/showreel-v3.2.mp4       explainer film with voice-over, 16:9 (showreel-v3.2-poster.jpg is its still)
+  media/web/showreel-v3.3.mp4       explainer film with voice-over, 16:9 (showreel-v3.3-poster.jpg is its still)
   media/web/commercial-v2.mp4     smart tag commercial, 16:9 (commercial-v2-poster.jpg is its still)
   media/bioblade/                 interactive 3D view
   media/web/about.jpg             about, only shown where 3D is not available
@@ -2305,7 +2305,7 @@ const navIO = new IntersectionObserver(es => es.forEach(e => {
 const viewer = $('#viewer'), stageEl = $('#viewer-stage');
 /* the film behind "Watch the explainer" */
 const loop = document.createElement('video'); loop.preload = 'none';
-Object.entries({ src: 'media/web/showreel-v3.2.mp4', poster: 'media/web/showreel-v3.2-poster.jpg', width: 1920, height: 1080 }).forEach(a => loop.setAttribute(...a));
+Object.entries({ src: 'media/web/showreel-v3.3.mp4', poster: 'media/web/showreel-v3.3-poster.jpg', width: 1920, height: 1080 }).forEach(a => loop.setAttribute(...a));
 const shots = $$('.mosaic .piece:not([data-project])');
 let at = 0, origin = null, vtRun = 0;
 const fit = (m, from) => { m.style.setProperty('--r', +from.getAttribute('width') / +from.getAttribute('height')); return m; };
