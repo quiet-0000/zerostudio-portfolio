@@ -1,17 +1,221 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://zerostudiohq.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zerostudiohq.com/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zerostudiohq.com/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zerostudiohq.com/"/>
+    <image:image><image:loc>https://zerostudiohq.com/media/web/hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/cio-ex04/beauty.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/cio-ex04/black-white.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/cio-ex04/iphone.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/klawos/exploded.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/klawos/hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/klawos/colours.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/klawos/keycap.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/klawos/layers.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/klawos/wood.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/12.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/13.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/14.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/15.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/web/showreel-v3.3-poster.jpg</video:thumbnail_loc>
+      <video:title>ZEROSTUDIO: 3D product visuals explained</video:title>
+      <video:description>What 3D renders, product animations and interactive 3D do for a product online.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/web/showreel-v3.3.mp4</video:content_loc>
+      <video:duration>32</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/web/commercial-v2-poster.jpg</video:thumbnail_loc>
+      <video:title>Smart tag 3D product commercial</video:title>
+      <video:description>A full 3D animated product commercial for a smart tag.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/web/commercial-v2.mp4</video:content_loc>
+      <video:duration>47</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/projects/cio-ex04/showcase-poster.jpg</video:thumbnail_loc>
+      <video:title>CIO EX04 magnetic power bank: 3D product animation</video:title>
+      <video:description>3D animation of a slim magnetic power bank with a built-in USB-C cable.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/projects/cio-ex04/showcase.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/projects/cio-ex04/360-poster.jpg</video:thumbnail_loc>
+      <video:title>CIO EX04 power bank: 360° product view</video:title>
+      <video:description>The power bank turns once around itself, rendered in 3D.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/projects/cio-ex04/360.mp4</video:content_loc>
+      <video:duration>5</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/projects/klawos/xray-poster.jpg</video:thumbnail_loc>
+      <video:title>Klawos Macropad: 3D X-ray animation</video:title>
+      <video:description>3D X-ray animation of a custom macropad with a wooden case, mechanical switches and a knob.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/projects/klawos/xray.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/work/unlawk-poster.jpg</video:thumbnail_loc>
+      <video:title>UNLAWK Taurys sunglasses: 3D product animation</video:title>
+      <video:description>Sunglasses with a cut-out metal frame, animated in 3D.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/work/unlawk.mp4</video:content_loc>
+      <video:duration>12</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/work/komutr-poster.jpg</video:thumbnail_loc>
+      <video:title>Komutr Earbuds: 3D product animation</video:title>
+      <video:description>Earbuds in a case that snaps onto your phone, animated in 3D.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/work/komutr.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/work/magbak-case-poster.jpg</video:thumbnail_loc>
+      <video:title>MagBak Classic Case: 3D product animation</video:title>
+      <video:description>Phone case in five colours, animated in 3D.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/work/magbak-case.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/work/petru-poster.jpg</video:thumbnail_loc>
+      <video:title>Petru Overkill: 3D product animation</video:title>
+      <video:description>Audio visualizer in a wooden body, animated in 3D.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/work/petru.mp4</video:content_loc>
+      <video:duration>22</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/work/pipp-poster.jpg</video:thumbnail_loc>
+      <video:title>Pipp 1 Mini: 3D product animation</video:title>
+      <video:description>Case that keeps your cables wound up and tidy, animated in 3D.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/work/pipp.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/work/tickerbox-poster.jpg</video:thumbnail_loc>
+      <video:title>TickerBox: 3D product animation</video:title>
+      <video:description>Display that shows crypto and stock prices live, animated in 3D.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/work/tickerbox.mp4</video:content_loc>
+      <video:duration>4</video:duration>
+    </video:video>
   </url>
   <url>
     <loc>https://zerostudiohq.com/de/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zerostudiohq.com/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://zerostudiohq.com/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zerostudiohq.com/"/>
+    <image:image><image:loc>https://zerostudiohq.com/media/web/hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/cio-ex04/beauty.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/cio-ex04/black-white.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/cio-ex04/iphone.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/klawos/exploded.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/klawos/hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/klawos/colours.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/klawos/keycap.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/klawos/layers.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/projects/klawos/wood.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/12.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/13.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/14.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zerostudiohq.com/media/photo-trail/15.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/web/showreel-v3.3-poster.jpg</video:thumbnail_loc>
+      <video:title>ZEROSTUDIO: 3D-Produktvisualisierung erklärt</video:title>
+      <video:description>Was 3D-Renderings, Produktanimationen und interaktives 3D online für ein Produkt tun. Auf Englisch.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/web/showreel-v3.3.mp4</video:content_loc>
+      <video:duration>32</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/web/commercial-v2-poster.jpg</video:thumbnail_loc>
+      <video:title>3D-Produkt-Commercial für einen Smart Tag</video:title>
+      <video:description>Ein komplett in 3D animiertes Produkt-Commercial für einen Smart Tag.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/web/commercial-v2.mp4</video:content_loc>
+      <video:duration>47</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/projects/cio-ex04/showcase-poster.jpg</video:thumbnail_loc>
+      <video:title>CIO EX04 magnetische Powerbank: 3D-Produktanimation</video:title>
+      <video:description>3D-Animation einer flachen magnetischen Powerbank mit eingebautem USB-C-Kabel.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/projects/cio-ex04/showcase.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/projects/cio-ex04/360-poster.jpg</video:thumbnail_loc>
+      <video:title>CIO EX04 Powerbank: 360°-Produktansicht</video:title>
+      <video:description>Die Powerbank dreht sich einmal um sich selbst, in 3D gerendert.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/projects/cio-ex04/360.mp4</video:content_loc>
+      <video:duration>5</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/projects/klawos/xray-poster.jpg</video:thumbnail_loc>
+      <video:title>Klawos Macropad: 3D-Röntgenanimation</video:title>
+      <video:description>3D-Röntgenanimation eines Macropads mit Holzgehäuse, mechanischen Switches und Drehknopf.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/projects/klawos/xray.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/work/unlawk-poster.jpg</video:thumbnail_loc>
+      <video:title>UNLAWK Taurys Sonnenbrille: 3D-Produktanimation</video:title>
+      <video:description>Sonnenbrille mit ausgeschnittenem Metallrahmen, in 3D animiert.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/work/unlawk.mp4</video:content_loc>
+      <video:duration>12</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/work/komutr-poster.jpg</video:thumbnail_loc>
+      <video:title>Komutr Earbuds: 3D-Produktanimation</video:title>
+      <video:description>Earbuds in einem Case das hinten am Handy haftet, in 3D animiert.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/work/komutr.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/work/magbak-case-poster.jpg</video:thumbnail_loc>
+      <video:title>MagBak Classic Case: 3D-Produktanimation</video:title>
+      <video:description>Handyhülle in fünf Farben, in 3D animiert.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/work/magbak-case.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/work/petru-poster.jpg</video:thumbnail_loc>
+      <video:title>Petru Overkill: 3D-Produktanimation</video:title>
+      <video:description>Audio-Visualizer in einem Holzgehäuse, in 3D animiert.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/work/petru.mp4</video:content_loc>
+      <video:duration>22</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/work/pipp-poster.jpg</video:thumbnail_loc>
+      <video:title>Pipp 1 Mini: 3D-Produktanimation</video:title>
+      <video:description>Case das Kabel aufgewickelt und ordentlich hält, in 3D animiert.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/work/pipp.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zerostudiohq.com/media/work/tickerbox-poster.jpg</video:thumbnail_loc>
+      <video:title>TickerBox: 3D-Produktanimation</video:title>
+      <video:description>Display das Krypto- und Aktienkurse live zeigt, in 3D animiert.</video:description>
+      <video:content_loc>https://zerostudiohq.com/media/work/tickerbox.mp4</video:content_loc>
+      <video:duration>4</video:duration>
+    </video:video>
   </url>
 </urlset>
